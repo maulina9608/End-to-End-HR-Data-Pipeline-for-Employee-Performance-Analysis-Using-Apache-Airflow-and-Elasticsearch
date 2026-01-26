@@ -81,8 +81,7 @@ with DAG('milestone_3',
     elasticPost = PythonOperator(task_id = 'load_clean_toelastic',
                                  python_callable=load_elastic)
 
-fetchPpostgree >> cleanData >> elasticPost # dependsi, cara lihatnya di graph
+fetchPpostgree >> cleanData >> elasticPost
 
-# jara jalanin, trigger dag, kalau hijau sudah berjalan
-# untuk melihat cron bisa buka <https://crontab.guru/>
+
 
