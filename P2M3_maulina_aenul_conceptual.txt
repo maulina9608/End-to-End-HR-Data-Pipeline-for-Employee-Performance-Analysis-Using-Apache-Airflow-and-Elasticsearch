@@ -13,7 +13,7 @@ Conceptual Problems
 
 6. Jelaskan apa yang Anda ketahui dari Batch Processing menggunakan pemahaman dan bahasa Anda sendiri (Definisi, Contoh Kasus Penggunaan, Tools, dll) !
 
-==========================================================================================================================================================================================
+========================================================================================================================================================
 1. NoSQL
 NoSQL adalah singkatan dari Not Only SQL atau Non-SQL. 
 NoSQL merupakan jenis database yang tidak menggunakan tabel relasional seperti database SQL pada umumnya (RDBMS).
@@ -140,7 +140,8 @@ Contoh Penggunaan
 - validasi data sebelum training model
 
 6. Batch Processing
-Batch Processing adalah metode pemrosesan data di mana data dikumpulkan terlebih dahulu, lalu diproses sekaligus dalam satu waktu tertentu, bukan secara langsung saat data masuk.
+Batch Processing adalah metode pemrosesan data di mana data dikumpulkan terlebih dahulu, lalu diproses sekaligus dalam satu waktu tertentu, 
+bukan secara langsung saat data masuk.
 
 Cara Kerja Singkat
 - data dikumpulkan dalam periode tertentu (jam, hari, atau minggu)
