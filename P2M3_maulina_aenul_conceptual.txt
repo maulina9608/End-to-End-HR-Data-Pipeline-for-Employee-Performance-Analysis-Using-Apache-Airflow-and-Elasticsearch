@@ -1,0 +1,181 @@
+Conceptual Problems
+ Jawab pertanyaan berikut dengan menggunakan kalimat Anda sendiri:
+
+1. Jelaskan apa yang dimaksud dengan NoSQL menggunakan pemahaman yang kalian ketahui !
+
+2. Jelaskan kapan harus menggunakan NoSQL dan Relational Database Management System !
+
+3. Sebutkan contoh 2 tools/platform NoSQL selain ElasticSearch beserta keunggulan tools/platform tersebut !
+
+4. Jelaskan apa yang Anda ketahui dari Airflow menggunakan pemahaman dan bahasa Anda sendiri !
+
+5. Jelaskan apa yang Anda ketahui dari Great Expectations menggunakan pemahaman dan bahasa Anda sendiri !
+
+6. Jelaskan apa yang Anda ketahui dari Batch Processing menggunakan pemahaman dan bahasa Anda sendiri (Definisi, Contoh Kasus Penggunaan, Tools, dll) !
+
+==========================================================================================================================================================================================
+1. NoSQL
+NoSQL adalah singkatan dari Not Only SQL atau Non-SQL. 
+NoSQL merupakan jenis database yang tidak menggunakan tabel relasional seperti database SQL pada umumnya (RDBMS).
+
+NoSQL memiliki struktur data yang fleksibel, artinya data tidak harus memiliki format atau kolom yang sama.
+Schema pada NoSQL juga dapat berubah, misalnya dengan menambahkan field baru tanpa harus mengubah seluruh struktur database.
+
+NoSQL memiliki skalabilitas horizontal, yaitu mampu menangani data dalam jumlah besar dengan menggunakan banyak server secara bersamaan. 
+Artinya, jika data semakin banyak, sistem dapat diperluas dengan menambahkan server baru.
+
+Namun, NoSQL cenderung kurang cocok untuk data yang bersifat kaku dan membutuhkan konsistensi tinggi, seperti database transaksi perbankan. 
+Secara umum, NoSQL sangat cocok untuk menyimpan data yang tidak terstruktur atau semi-terstruktur.
+
+Contoh database NoSQL adalah MongoDB, Firebase, Redis, dan Cassandra.
+
+2. kapan harus menggunakan NoSQL dan Relational Database Management System
+
+menggunakan RDBMS/SQL ketika:
+- data sangat terstruktur(format data jelas dan jarang berubah). Misalnya pada data pelanggan, transaksi, dan keuangan
+- membutuhkan konsistensi yang tinggi(data harus selalu akurat dan sinkron). Contoh: sistem bank, pembayaran, dan akuntansi
+- banyak relasi antardata yang membutuhkan JOIN antar tabel, misal pada sistem akademik, ERP, HR
+- transaksi komplekas yang memiliki banyak operasi insert, update dan delete yang saling bergantung, misal pada pembelian online dan booking tiket
+
+menggunakan NoSQL ketika:
+- data tidak terstruktur atau semiterstruktur (format data bisa berbeda-beda), misal pada teks, dokumen, JSON, log
+- struktur data sering berubah (mudah menambah field baru tanpa ubah schema), misal pada aplikasi startup, prototipe
+- data sangat besar dan terus bertambah misal pada data media sosial, sensor, clickstream
+- membutuhkan kecepatan dan skalabilitas tinggi, misal pada chat app, feed media sosial
+
+3. tools/platform NoSQL selain Elasticsearch beserta keunggulan
+
+i. MongoDB
+MongoDB adalah database NoSQL berbasis document yang menyimpan data dalam format JSON (BSON)
+
+Keunggulan MongoDB:
+- Struktur data fleksibel (schema bisa berubah)
+- Mudah digunakan dan dipelajari
+- Cocok untuk menyimpan data teks, dokumen, dan big data
+- Performa cepat untuk aplikasi modern dan data science
+
+ii. Firebase (Firestore)
+Firebase Firestore adalah database NoSQL berbasis cloud dari Google.
+
+Keunggulan Firebase:
+
+- Realtime database, data langsung ter-update
+- Tidak perlu mengelola server (serverless)
+- Mudah diintegrasikan dengan aplikasi mobile dan web
+- Skalabilitas otomatis
+
+4. Airflow
+Apache Airflow adalah platform open-source yang digunakan untuk mengatur, menjadwalkan, dan memantau workflow atau pipeline data secara otomatis. 
+
+Airflow digunakan untuk:
+- menjalankan proses ETL (Extract, Transform, Load)
+- mengatur urutan pekerjaan (task)
+- menjadwalkan pekerjaan secara berkala (harian, mingguan, dll)
+
+Workflow di Airflow disebut DAG (Directed Acyclic Graph), yaitu rangkaian task yang memiliki urutan dan ketergantungan.
+
+Cara Kerja Singkat
+
+- setiap workflow ditulis dalam Python
+- task dijalankan berdasarkan jadwal atau trigger
+- airflow memastikan task berjalan sesuai urutan
+- jika ada task gagal, Airflow bisa retry dan memberi log error
+
+Kegunaan Airflow
+
+Airflow sering digunakan untuk:
+
+- pipeline data warehouse
+- machine learning pipeline
+- otomatisasi preprocessing data
+- mengatur crawling dan scraping data
+
+Keunggulan Airflow
+- workflow jelas dan terstruktur
+- mudah dipantau melalui web interface
+- mendukung retry dan monitoring
+- fleksibel karena berbasis Python
+
+Contoh Penggunaan
+- mengambil data setiap hari
+- membersihkan dan memproses data
+- menyimpan hasil ke database
+- menjalankan training model secara terjadwal
+
+5. Great Expectations
+Great Expectations adalah tools open-source yang digunakan untuk memeriksa kualitas data (data quality) dan melakukan validasi data.
+
+Great Expectations membantu memastikan bahwa data:
+- sesuai dengan aturan yang diharapkan
+- bersih
+- konsisten
+- layak digunakan untuk analisis atau machine learning
+
+Cara Kerja Singkat
+- pengguna menentukan aturan/ekspektasi data
+- data diperiksa berdasarkan aturan tersebut
+- sistem akan menampilkan hasil validasi
+- jika data tidak sesuai, akan muncul error atau peringatan
+
+Komponen Utama Great Expectations
+
+- Expectation → aturan yang harus dipenuhi data
+(misalnya: kolom tidak boleh kosong)
+- Suite → kumpulan expectation
+- Validator → menjalankan pengecekan data
+- Data Docs → laporan hasil validasi data
+
+Keunggulan Great Expectations
+
+- meningkatkan kualitas dan kepercayaan data
+- mudah diintegrasikan dengan pipeline data
+- memberikan laporan validasi yang jelas
+- mendukung berbagai sumber data (CSV, SQL, Spark)
+
+Contoh Penggunaan
+
+- mengecek nilai kosong (missing value)
+- memastikan format data benar
+- memastikan range nilai masuk akal
+- validasi data sebelum training model
+
+6. Batch Processing
+Batch Processing adalah metode pemrosesan data di mana data dikumpulkan terlebih dahulu, lalu diproses sekaligus dalam satu waktu tertentu, bukan secara langsung saat data masuk.
+
+Cara Kerja Singkat
+- data dikumpulkan dalam periode tertentu (jam, hari, atau minggu)
+- data disimpan sementara
+- proses dijalankan secara terjadwal
+- hasil pemrosesan disimpan atau digunakan untuk analisis
+
+Komponen Utama Batch Processing
+
+a. Data Source → sumber data
+b. Storage → tempat menyimpan data sementara
+c. Batch Job → proses pemrosesan data
+d. Scheduler → penjadwalan proses (misalnya Airflow)
+kalau lanjut ke data analisis:
+e. Data warehouse
+f. Analisis
+
+Kegunaan Batch Processing
+
+a. Batch processing sering digunakan untuk:
+b. Pengolahan data dalam jumlah besar
+c. Pembuatan laporan berkala
+d. Training machine learning
+e. Rekap data transaksi
+
+Keunggulan Batch Processing
+
+a. Efisien untuk data besar
+b. Proses lebih stabil
+c. Mudah diatur dan dipantau
+d. Biaya lebih rendah dibanding real-time
+
+Contoh Penggunaan
+
+a. Laporan penjualan harian
+b. Perhitungan gaji bulanan
+c. Analisis data historis
+d. Training ulang model ML secara berkala

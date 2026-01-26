@@ -1,0 +1,50 @@
+url: https://www.kaggle.com/datasets/rhuebner/human-resources-data-set?select=HRDataset_v14.csv
+
+SET datestyle = 'MDY';
+
+CREATE TABLE "table_m3" (
+    "Employee Name" VARCHAR(100),
+    "Emp ID" INT,
+    "Married ID" BOOLEAN,
+    "Marital Status ID" INT,
+    "Gender ID" BOOLEAN,
+    "Emp Status ID" INT,
+    "Dept ID" INT,
+    "Perf Score ID" INT,
+    "From Diversity Job Fair ID" BOOLEAN,
+    "Salary" INT,
+    "Termd" BOOLEAN,
+    "Position ID" INT,
+    "Position" VARCHAR(100),
+    "State" CHAR(2),
+    "Zip" INT,
+    "DOB" DATE,
+    "Sex" CHAR(1),
+    "Marital Desc" VARCHAR(50),
+    "Citizen Desc" VARCHAR(50),
+    "Hispanic Latino" VARCHAR(10),
+    "Race Desc" VARCHAR(50),
+    "Date of Hire" DATE,
+    "Date of Termination" DATE,
+    "Term Reason" VARCHAR(100),
+    "Employment Status" VARCHAR(50),
+    "Department" VARCHAR(50),
+    "Manager Name" VARCHAR(100),
+    "Manager ID" INT,
+    "Recruitment Source" VARCHAR(50),
+    "Performance Score" VARCHAR(50),
+    "Engagement Survey" DECIMAL(4,2),
+    "Emp Satisfaction" INT,
+    "Special Projects Count" INT,
+    "Last Performance Review Date" DATE,
+    "Days Late Last 30" INT,
+    "Absences" INT
+);
+
+
+COPY "table_m3"
+FROM 'C:\tmp\P2M3_maulina_aenul_data_raw.csv'
+DELIMITER ','
+CSV HEADER;
+
+SELECT * FROM "table_m3";

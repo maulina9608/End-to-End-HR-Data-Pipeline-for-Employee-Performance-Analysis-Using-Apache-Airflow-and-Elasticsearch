@@ -1,32 +1,40 @@
 # Judul Project
 
 ## Repository Outline
-`Bagian ini menjelaskan secara singkat konten/isi dari file yang dipush ke repository`
-
-Contoh:
 ```
-1. README.md - Penjelasan gambaran umum project
-2. notebook.ipynb - Notebook yang berisi pengolahan data dengan python
-dst.
+File berisi 
+1. <description.md> --> deskripsi keseluruhan file dalam repositori
+2. <P2M3_maulina_aenul_ddl.txt> --> query SQL dalam membuat tabel dan memuat file csv untuk mengisi tabel yang dibuat
+3. <P2M3_maulina_aenul_data_raw.csv> --> data raw yang diambil oleh pipeline dari PostGreeSQL
+4. <P2M3_maulina_aenul_data_clean.csv> --> data yang sudah dibersihkan hasil dari proses end-to-end pipeline menggunakan ApacheAirflow
+5. <P2M3_maulina_aenul_DAG.py> --> end-to-end Pipeline dengan proses dari memuat data raw <P2M3_maulina_aenul_data_raw.csv> dari SQL ke elastic search, cleaning, dan menghasilkan data bersih yang sudah disebutkan di atas <P2M3_maulina_aenul_data_clean.csv>
+6. <P2M3_maulina_aenul_DAG_graph.jpg.png> --> skema pipeline di Airflow yang sudah dijadwalkan
+7. <P2M3_maulina_aenul_conceptual.txt> --> konsep sederhana mengenai NoSQL, GreatExpectation, Airflow, dan Batch Processing
+8. <P2M3_maulina_aenul_GX.ipynb> --> memuat validasi data menggunakan Great Expectations
+9.  folder <images>  berisi screenshot visualisasi data analisis dari data yang tadi sudah dibersihkan
 ```
 
 ## Problem Background
 `Bagian ini menjelaskan masalah yang diselesaikan pada project ini beserta latar belakang masalahnya secara singkat`
 
 ## Project Output
-`Bagian ini menjelaskan secara singkat output projectnya apa, misal model machine learning, dasboard, dsb.`
+`Luaran projek ini adalah (1) scheduler proses pengambilan data dari database, cleaning data, dan me-load data ke database NoSQL (elasticsearch), (2) Dashboard, (3) EDA dan kesimpulan  `
 
 ## Data
-`Bagian ini menjelaskan secara singkat mengenai data yang digunakan seperti sumber data, deskripsi singkat karakteristik data seperti jumlah kolom, baris data, missing values, dsb`
+`data berasal dari kaggle (url: https://www.kaggle.com/datasets/rhuebner/human-resources-data-set?select=HRDataset_v14.csv),  yang memuat 311 data karyawan di salah satu perusahaan di USA dalam 36 kolom tanpa ada missing value atau data duplikat`
 
 ## Method
-`Bagian ini menjelaskan metode yang digunakan pada project, misal project ini mengenai machine learning sehingga metode yang dipakai adalah model supervised learning dengan model KNN`
+`Metode yang digunakan adalah `
 
 ## Stacks
-`Bagian ini menjelaskan stacks yang digunakan seperti bahasa pemrograman, tools, dan library Python yang digunakan`
+```
+1. Bahasa pemrograman: SQL, Python 
+2. Tools: Docker, PostGreeSQL, ApacheAirflow, ElasticSeacrh, Kibana
+3. Library: pandas, psycopg2, elasticsearch, airflow, great_expectations
+```
 
 ## Reference
-`Bagian ini berisi link pendukung seperti referensi, dashboard, atau deployment`
+`Kaggle: https://www.kaggle.com/datasets/rhuebner/human-resources-data-set?select=HRDataset_v14.csv`
 
 ---
 
